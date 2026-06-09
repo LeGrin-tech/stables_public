@@ -1,0 +1,2 @@
+ALTER TABLE usage_logs
+    ADD COLUMN attempt_seq INTEGER NOT NULL DEFAULT 0;

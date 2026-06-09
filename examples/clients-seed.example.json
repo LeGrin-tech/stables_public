@@ -1,0 +1,23 @@
+[
+  {
+    "name": "local-demo-client",
+    "api_key": "$LOCAL_CLIENT_API_KEY",
+    "default_model": "openai/gpt-4o-mini",
+    "allowed_providers": ["openai", "anthropic", "gemini", "openrouter"],
+    "allowed_models": ["openai/gpt-4o-mini", "anthropic/claude-3-5-sonnet", "gemini/gemini-2.0-flash"],
+    "preferred_provider": "auto",
+    "fallback_chain": [
+      {
+        "provider": "openai",
+        "models": ["openai/gpt-4o-mini"]
+      },
+      {
+        "provider": "gemini",
+        "models": ["gemini/gemini-2.0-flash"]
+      }
+    ],
+    "strategies_enabled": ["advisory", "cheap-first"],
+    "cost_limit_monthly_usd": 25,
+    "rate_limit_rpm": 60
+  }
+]

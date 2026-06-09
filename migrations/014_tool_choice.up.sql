@@ -1,0 +1,1 @@
+ALTER TABLE usage_logs ADD COLUMN IF NOT EXISTS tool_choice TEXT DEFAULT '';

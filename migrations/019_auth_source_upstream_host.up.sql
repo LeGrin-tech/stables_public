@@ -1,0 +1,2 @@
+ALTER TABLE usage_logs ADD COLUMN IF NOT EXISTS auth_source TEXT;
+ALTER TABLE usage_logs ADD COLUMN IF NOT EXISTS upstream_host TEXT;

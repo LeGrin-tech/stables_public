@@ -1,0 +1,3 @@
+ALTER TABLE usage_logs ADD COLUMN IF NOT EXISTS agent_name TEXT;
+ALTER TABLE usage_logs ADD COLUMN IF NOT EXISTS agent_role TEXT;
+ALTER TABLE usage_logs ADD COLUMN IF NOT EXISTS evo_context TEXT;

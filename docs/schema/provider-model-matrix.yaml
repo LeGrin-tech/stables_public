@@ -1,0 +1,44 @@
+x-meta:
+  title: Provider Model Matrix
+  description: Public-safe capability matrix for local development and tests.
+  version: "public-1.0"
+  maintainer: public-mirror
+  note: >
+    This file documents API capability support only. It intentionally avoids
+    deployment topology, live hostnames, credentials, and production status.
+
+embeddings:
+  endpoint: POST /v1/embeddings
+  supported_providers:
+    - openai
+  unsupported_providers:
+    - codex
+    - copilot
+  models:
+    - openai/text-embedding-3-small
+    - openai/text-embedding-3-large
+    - openai/text-embedding-ada-002
+
+stt:
+  endpoint: POST /v1/audio/transcriptions
+  supported_providers:
+    - openai
+  unsupported_providers:
+    - codex
+    - copilot
+  models:
+    - openai/whisper-1
+    - openai/gpt-4o-transcribe
+    - openai/gpt-4o-mini-transcribe
+
+tts:
+  endpoint: POST /v1/audio/speech
+  supported_providers:
+    - openai
+  unsupported_providers:
+    - codex
+    - copilot
+  models:
+    - openai/tts-1
+    - openai/tts-1-hd
+    - openai/gpt-4o-mini-tts

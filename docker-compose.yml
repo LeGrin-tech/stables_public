@@ -1,0 +1,57 @@
+services:
+  gateway:
+    build: .
+    ports:
+      - "${PORT:-8080}:8080"
+    environment:
+      PORT: 8080
+      ADMIN_API_KEY: ${ADMIN_API_KEY:-local-admin-key-change-me}
+      AUTH_MODE: ${AUTH_MODE:-closed}
+      DATABASE_URL: postgres://stables:stables@postgres:5432/stables?sslmode=disable
+      REDIS_URL: redis://redis:6379/0
+      MIGRATIONS_PATH: /app/migrations
+      DASHBOARD_DIR: /app/dashboard/dist
+      CLIENT_SEED_JSON: ${CLIENT_SEED_JSON:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8080/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: stables
+      POSTGRES_PASSWORD: stables
+      POSTGRES_DB: stables
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U stables"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  pgdata:

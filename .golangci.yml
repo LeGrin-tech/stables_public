@@ -1,0 +1,15 @@
+version: "2"
+
+run:
+  timeout: 5m
+
+# Minimum viable linter set while the codebase catches up.
+# The rest (errcheck, staticcheck categories QF/ST/SA/S1, unused) surface ~68
+# pre-existing issues that deserve dedicated cleanup PRs; see a follow-up cleanup issue.
+# Until then, keep the real bug-finders (govet, ineffassign) blocking and
+# everything else advisory.
+linters:
+  default: none
+  enable:
+    - govet
+    - ineffassign

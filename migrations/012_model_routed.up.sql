@@ -1,0 +1,1 @@
+ALTER TABLE usage_logs ADD COLUMN IF NOT EXISTS model_routed TEXT NOT NULL DEFAULT '';

@@ -1,0 +1,67 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+*.enc
+*.gpg
+*.age
+*.vault
+secrets/
+deploy/secrets/
+
+# Local tooling and private workspace state
+.DS_Store
+.claude/
+.opencode/
+.serena/
+.sonar/
+.scannerwork/
+graphify-out/
+.playwright-mcp/
+
+# Build outputs and binaries
+bin/
+dist/
+build/
+coverage/
+coverage.out
+*.out
+*.test
+*.prof
+*.pprof
+gateway/gateway
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Go
+vendor/
+
+# Logs, dumps, archives, temp
+*.log
+*.dump
+*.sql.gz
+*.tar
+*.tar.gz
+*.zip
+*.rar
+tmp/
+temp/
+.cache/
+.pytest_cache/
+.ruff_cache/
+
+# Scanner and report artifacts
+reports/
+test-results/
+playwright-report/
+sonar-report*/

@@ -1,0 +1,2 @@
+ALTER TABLE clients ADD COLUMN IF NOT EXISTS copilot_initiator TEXT;
+ALTER TABLE clients ADD COLUMN IF NOT EXISTS observer_enabled BOOLEAN NOT NULL DEFAULT true;
